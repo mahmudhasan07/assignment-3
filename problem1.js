@@ -1,18 +1,16 @@
 function newPrice(currentPrice, discount) {
-
-    if (typeof currentPrice !== "number" || typeof discount !== "number" || discount < 0 || discount > 100) {
-        return "Invalid input";
+     if (typeof currentPrice !== "number" || typeof discount !== "number" || discount < 0 || discount > 100) {
+        return "Invalid";
     }
 
     const discountPrice = currentPrice - (currentPrice * discount / 100);
 
     return discountPrice.toFixed(3);
-
 }
 
 
 function validOtp(otp) {
-    if (typeof otp !== "string") {
+       if (typeof otp !== "string") {
         return "Invalid";
     }
 
@@ -50,7 +48,7 @@ function finalScore(omr) {
 
 
 function gonoVote(array) {
-    if (!Array.isArray(array)) {
+     if (!Array.isArray(array)) {
         return "Invalid";
     }
     let yesVot = 0
@@ -68,24 +66,23 @@ function gonoVote(array) {
     }
 
     return yesVot > noVot ? true : yesVot === noVot ? "equal" : false;
-
 }
-function analyzeText(string) {
-    if (typeof string !== "string" || string.trim() === "") {
+function analyzeText(str) {
+    if (typeof str !== "string" || str.trim() === "") {
         return "Invalid";
     }
 
-    const words = string.split(' ');
-    let longWords = "";
+    const words = str.split(' ');
+    let longwords = "";
 
     for (let index = 0; index < words.length; index++) {
-         if (words[i].length > longWords.length) {
-            longWords = words[i];
+         if (words[index].length > longwords.length) {
+            longwords = words[index];
         }
     }
 
     const token = str.split(" ").join("").length;
 
-    return { longWords, token };
+    return { longwords, token };
 }
 
