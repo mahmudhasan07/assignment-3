@@ -71,7 +71,7 @@ function gonoVote(array) {
 
 }
 function analyzeText(string) {
-    if (typeof string !== "string") {
+    if (typeof string !== "string" || string.trim() === "") {
         return "Invalid";
     }
 
