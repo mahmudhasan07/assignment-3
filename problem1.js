@@ -10,64 +10,49 @@ function newPrice(currentPrice, discount) {
 
 }
 
-// newPrice(2000, 17.17)
-
 
 function validOtp(otp) {
-    let otpCheck = "ph-071988"
     if (typeof otp !== "string") {
-        console.log("Invalid OTP type");
-
-        return "Invalid OTP type";
+        return "Invalid";
     }
 
-    if (otp.length < 8) {
-        console.log("Invalid OTP length");
-
-        return "Invalid OTP length";
+    if (otp.length !== 8) {
+        return false;
     }
 
-    if (!otp.startsWith("ph")) {
-        console.log("Invalid OTP prefix");
-        return "Invalid OTP prefix";
+    if (!otp.startsWith("ph-")) {
+        return false;
     }
 
-    if (otp !== otpCheck) {
-        console.log("Invalid OTP");
-
-        return "Invalid OTP";
-    }
-
-    return true
-
+    return true;
 }
 
-// validOtp("ph-071988")
 
 
-function finalScore({ right, wrong, skip }) {
+function finalScore(omr) {
+    if (typeof omr !== "object" || omr === null || Array.isArray(omr)) {
+        return "Invalid";
+    }
+
+    const { right, wrong, skip } = omr;
+
     if (typeof right !== "number" || typeof wrong !== "number" || typeof skip !== "number") {
-        return "Invalid input";
+        return "Invalid";
     }
 
-    if (right < 0 || wrong < 0 || skip < 0) {
-        return "Invalid input";
+    if (right + wrong + skip !== 100) {
+        return "Invalid";
     }
 
-    const total = right + wrong + skip;
-    if (total > 100) {
-        return "Invalid input";
-    }
-
-    const score = (right * 1 - wrong * 0.5) / total;
+    const score = right - (wrong * 0.5);
     return Math.round(score);
 }
 
+
 function gonoVote(array) {
     if (!Array.isArray(array)) {
-        return "Invalid input";
+        return "Invalid";
     }
-
     let yesVot = 0
     let noVot = 0
 
@@ -82,36 +67,25 @@ function gonoVote(array) {
         }
     }
 
-    return yesVot > noVot ? true : yesVot == noVot ? "equal" : false;
+    return yesVot > noVot ? true : yesVot === noVot ? "equal" : false;
 
 }
-function analyzeText(obj) {
-  const { longwords, token } = obj;
-  
-  // Split the longwords string into an array of words
-  const words = longwords.split(' ');
-  
-  // Find the longest word(s) in the array
-  const longestWords = words.reduce((acc, word) => {
-    if (word.length > acc[0].length) {
-      return [word];
-    } else if (word.length === acc[0].length) {
-      acc.push(word);
+function analyzeText(string) {
+    if (typeof string !== "string") {
+        return "Invalid";
     }
-    return acc;
-  }, []);
-  
-  // Calculate the total length of the sentence without spaces
-  const sentenceLength = token.split(' ').reduce((acc, word) => acc + word.length, 0);
-  
-  return { longestWords, sentenceLength };
+
+    const words = string.split(' ');
+    let longWords = "";
+
+    for (let index = 0; index < words.length; index++) {
+         if (words[i].length > longWords.length) {
+            longWords = words[i];
+        }
+    }
+
+    const token = str.split(" ").join("").length;
+
+    return { longWords, token };
 }
 
-// Example usage
-const input = {
-  longwords: 'This is a sample text with some really long words',
-  token: 'This is a sample text with some really long words'
-};
-
-const result = analyzeText(input);
-console.log(result);
